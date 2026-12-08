@@ -1,0 +1,73 @@
+{
+  "name": "Buchungszeitraum in der Fibu-Einrichtung automatisch fortschreiben",
+  "code": "HOCD.UPDATEALLOWEDPOSTINGDATEFIBUSETUP",
+  "iconUrl": "https://raw.githubusercontent.com/Hochstetter-biz/HOCD_AutoFlow_Templates/main/Finanzbuchhaltung/HOCD.UPDATEALLOWEDPOSTINGDATEFIBUSETUP/icon-256.png",
+  "steps": [
+    {
+      "id": "DEA46677-C3A8-49FD-BE27-13C874344E2F",
+      "type": "trigger",
+      "trigger": 101,
+      "description": "Nach Zeitplan",
+      "slug": "trigger",
+      "iconUrl": "https://statics.autoflow.mse365.de/icons/calendar-time.svg",
+      "configuration": {},
+      "outputs": [],
+      "level": 0,
+      "x": -261,
+      "y": -28
+    },
+    {
+      "id": "B6ED9CF5-5730-4D74-917D-D79E8B864AA3",
+      "type": "action",
+      "action": 5564433,
+      "description": "Buchungszeitraum Fibu-Einrichtung setzen",
+      "slug": "SetPostingDates",
+      "iconUrl": "https://statics.autoflow.mse365.de/icons/database-edit.svg",
+      "terminating": false,
+      "configuration": {
+        "tableNo": 98,
+        "filters": [
+          {
+            "fieldNo": 1,
+            "filter": "''"
+          }
+        ],
+        "values": [
+          {
+            "lineNo": 10000,
+            "fieldNo": 3,
+            "value": "[@ endof(today, \"month\") ; <Year4>-<Month,2>-<Day,2> @]",
+            "validate": true,
+            "inputFormat": "9"
+          },
+          {
+            "lineNo": 20000,
+            "fieldNo": 2,
+            "value": "[@ startof(dateadd(today, -1, \"month\"), \"month\") ; <Year4>-<Month,2>-<Day,2> @]",
+            "validate": true,
+            "inputFormat": "9"
+          }
+        ],
+        "triggers": true,
+        "allowNoFilter": false,
+        "errorOnEmpty": true
+      },
+      "outputs": [
+        {
+          "name": "count",
+          "type": "value"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "E21DD205-DF4B-4B74-8D68-8DCC8B98590E",
+      "html": "<b>Buchungszeitraum fortschreiben</b><br>Setzt in der Finanzbuchhaltungseinrichtung:<br>• <b>Buchung erlaubt bis</b> = Ende des aktuellen Monats<br>• <b>Buchung erlaubt ab</b> = 1. Tag des Vormonats<br><br>Erst „bis“, dann „ab“ (mit Validierung), damit keine Datumsprüfung anschlägt.<br><i>Zeitplan: im Projektwarteschlangenposten (Standard stündlich, Empfehlung täglich 00:05). Benutzereinrichtung mit eigenen Buchungsdaten hat Vorrang.</i>",
+      "color": "yellow",
+      "x": -261,
+      "y": 120,
+      "width": 320
+    }
+  ]
+}
