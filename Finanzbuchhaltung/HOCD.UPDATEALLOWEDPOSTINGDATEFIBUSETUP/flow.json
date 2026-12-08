@@ -1,5 +1,5 @@
 {
-  "name": "Buchungszeitraum in der Fibu-Einrichtung automatisch fortschreiben",
+  "name": "Buchungszeitraum fortschreiben",
   "code": "HOCD.UPDATEALLOWEDPOSTINGDATEFIBUSETUP",
   "iconUrl": "https://raw.githubusercontent.com/Hochstetter-biz/HOCD_AutoFlow_Templates/main/Finanzbuchhaltung/HOCD.UPDATEALLOWEDPOSTINGDATEFIBUSETUP/icon-256.png",
   "steps": [
@@ -13,8 +13,8 @@
       "configuration": {},
       "outputs": [],
       "level": 0,
-      "x": -261,
-      "y": -28
+      "x": -329,
+      "y": -16
     },
     {
       "id": "B6ED9CF5-5730-4D74-917D-D79E8B864AA3",
@@ -57,7 +57,9 @@
           "name": "count",
           "type": "value"
         }
-      ]
+      ],
+      "x": -92,
+      "y": -16
     }
   ],
   "notes": [
@@ -65,9 +67,10 @@
       "id": "E21DD205-DF4B-4B74-8D68-8DCC8B98590E",
       "html": "<b>Buchungszeitraum fortschreiben</b><br>Setzt in der Finanzbuchhaltungseinrichtung:<br>• <b>Buchung erlaubt bis</b> = Ende des aktuellen Monats<br>• <b>Buchung erlaubt ab</b> = 1. Tag des Vormonats<br><br>Erst „bis“, dann „ab“ (mit Validierung), damit keine Datumsprüfung anschlägt.<br><i>Zeitplan: im Projektwarteschlangenposten (Standard stündlich, Empfehlung täglich 00:05). Benutzereinrichtung mit eigenen Buchungsdaten hat Vorrang.</i>",
       "color": "yellow",
-      "x": -261,
-      "y": 120,
-      "width": 320
+      "width": 580,
+      "height": 167,
+      "x": -369,
+      "y": 169
     }
   ]
 }
